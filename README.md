@@ -1,41 +1,70 @@
 # Humanoid Manipulation Lab
 
-Learning bimanual humanoid manipulation with reinforcement learning: a Unitree G1 in MuJoCo, from one-hand
-pick-and-place to handovers between the two hands.
+Teaching a humanoid robot to handle objects, one step at a time: a Unitree G1 in MuJoCo, starting with a one-hand
+pick and place learned with ACT (Action Chunking with Transformers).
 
 Blog: **[sakshaymahna.github.io/humanoid-manipulation-lab](https://sakshaymahna.github.io/humanoid-manipulation-lab/)**
 
 ## What this is
 
-The question is what makes two-handed humanoid manipulation learnable by RL without demonstrations. The test
-task is colour sorting: the G1 stands at a table with a red or blue cube on its left or right, and puts each
-cube on the pad of its colour (red on the right, blue on the left). Each arm reaches only its own half of the
-table, so a cube that has to cross sides must be handed from one hand to the other. Two of the four cases
-need a handover, and the policy has to work out which.
+The robot stands at a table, picks up a cube with its right hand and places it on a target. The base is fixed, so the
+problem is only about the arm and the hand. A scripted controller will record demonstrations, and ACT will learn the
+task from them.
 
-The work goes in stages: one hand, then handovers, then the full sorting task, with curriculum methods and
-reward designs compared under the same budget. A scripted controller gives an imitation-learning baseline.
+The right hand is Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the
+four fingers.
 
-Status: just started. The first step is building the sorting task.
+Status: the robot and hand are in the scene, and the hand opens, closes and holds a cube. Next are the table, the cube
+and the target.
+
+## Setup
+
+Needs [uv](https://docs.astral.sh/uv/) and Git. The robot models are downloaded into `3p/`:
+
+```bash
+git clone --single-branch https://github.com/SakshayMahna/humanoid-manipulation-lab.git
+cd humanoid-manipulation-lab
+
+git clone --depth 1 --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie.git 3p/mujoco_menagerie
+git -C 3p/mujoco_menagerie sparse-checkout set unitree_g1
+
+git clone --depth 1 --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_ros.git 3p/unitree_ros
+git -C 3p/unitree_ros sparse-checkout set robots/dexterous_hand_description
+
+uv run python pick_place/scene.py
+```
+
+In the viewer, `[` and `]` switch cameras. Set `hand_thumb` and `hand_fingers` to 0.3 to close the hand and -0.3 to
+open it.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| [`docs/`](docs/) | The blog (Jekyll, GitHub Pages) |
+| [`pick_place/`](pick_place/) | The pick-and-place task |
+| [`scripts/`](scripts/) | Scripts that record the images for the blog |
+| [`docs` branch](https://github.com/SakshayMahna/humanoid-manipulation-lab/tree/docs) | The blog (Jekyll, GitHub Pages) |
+
+To work on the blog, or to run the scripts, check out the `docs` branch into `docs/`:
+
+```bash
+git fetch origin docs:docs
+git worktree add docs docs
+```
 
 ## Related
 
 - [humanoid-walking-lab](https://github.com/SakshayMahna/humanoid-walking-lab): the same G1, learning to walk.
-- [bigym2-state-baselines](https://github.com/SakshayMahna/bigym2-state-baselines): state-based ACT
-  baselines on BiGym 2.0, the imitation-learning reference for this work.
+- [bigym2-state-baselines](https://github.com/SakshayMahna/bigym2-state-baselines): state-based ACT baselines on
+  BiGym 2.0.
 
 ## Credits
 
-- [BiGym 2.0](https://github.com/swirl-uk/BiGym2) (Apache-2.0): the G1 environment and walking controller
-  this work builds on.
-- [MuJoCo](https://github.com/google-deepmind/mujoco).
-- Claude (Anthropic) was used as a tutor and code reviewer.
+- [MuJoCo](https://github.com/google-deepmind/mujoco) and
+  [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie): the simulator and the G1 model.
+- [Unitree](https://github.com/unitreerobotics): the Dex2/5 hand model, and the motor values from their simulator.
+- [ACT](https://github.com/tonyzhaozh/act): the learning method.
+- Claude (Anthropic) was used as a tutor and code reviewer, and to write helper scripts.
 
 ## License
 

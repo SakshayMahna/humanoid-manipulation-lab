@@ -1,9 +1,9 @@
 # Third-party reference repos (separate git clones, studied but not tracked here)
 3p/
 
-# Jekyll build output
-docs/_site/
-docs/.jekyll-cache/
+# The blog: a checkout of the docs branch
+/docs
+/.docs-worktree/
 
 # Python
 .venv/

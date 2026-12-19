@@ -1,6 +1,6 @@
 """Record the hand GIFs: opening and closing, and holding then dropping a cube.
 
-    uv run --with pillow python docs/_scripts/week1_assets.py
+    uv run python scripts/week1_assets.py
 """
 
 import sys
@@ -10,7 +10,7 @@ import mujoco
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).parents[2]
+ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "pick_place"))
 
 import scene  # noqa: E402
