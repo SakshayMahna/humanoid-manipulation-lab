@@ -1,0 +1,23 @@
+# Third-party reference repos (separate git clones, studied but not tracked here)
+3p/
+
+# Jekyll build output
+docs/_site/
+docs/.jekyll-cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# MuJoCo warning log (written when a simulation goes unstable)
+MUJOCO_LOG.TXT
+
+# Training outputs: checkpoints and run videos (results JSONs are kept)
+*.pt
+runs/**/*.mp4
+
+.DS_Store
+
+# Private working notes (ideas, discussions, plan): kept local
+PLAN.md

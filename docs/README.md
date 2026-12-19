@@ -1,0 +1,22 @@
+# Blog
+
+Source of the blog at **[sakshaymahna.github.io/humanoid-manipulation-lab](https://sakshaymahna.github.io/humanoid-manipulation-lab/)**.
+Jekyll with the [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) theme (dark skin), published by
+GitHub Pages from this `docs/` folder on `main`. Same setup as the
+[Humanoid Walking Lab](https://sakshaymahna.github.io/humanoid-walking-lab/) blog.
+
+| Path | Contents |
+|---|---|
+| [`_posts/`](_posts/) | One Markdown file per post |
+| [`_config.yml`](_config.yml) | Site settings and theme |
+| [`_includes/head/custom.html`](_includes/head/custom.html) | MathJax and the heading font |
+| [`assets/css/main.scss`](assets/css/main.scss) | Theme overrides (centred images and tables, heading font) |
+| [`assets/images/week-N/`](assets/images/) | Images, GIFs and the banner for each post |
+| `_scripts/` | Scripts that generate those assets (added with the first post) |
+
+Post URLs come from the file name (`permalink: /blog/:title/`), so name new posts after their title, e.g.
+`2026-12-26-one-hand-pick-and-place.md`.
+
+## Posts
+
+None yet.
