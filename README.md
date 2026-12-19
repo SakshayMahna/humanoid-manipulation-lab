@@ -13,8 +13,10 @@ the images here do not add to the size of `main`.
 | [`_includes/head/custom.html`](_includes/head/custom.html) | MathJax and the heading font |
 | [`assets/css/main.scss`](assets/css/main.scss) | Theme overrides (centred images and tables, heading font) |
 | [`assets/images/week-N/`](assets/images/) | Images, GIFs and the banner for each post |
+| [`_scripts/`](_scripts/) | Scripts that record those images |
 
-The scripts that record the images are in `scripts/` on `main`. Commit only final versions and keep GIFs to about 1 MB.
+The scripts use the code from `main`, so check this branch out as `docs/` inside a clone of `main` and run them from
+there, e.g. `uv run python docs/_scripts/week1_assets.py`. Commit only final images and keep GIFs to about 1 MB.
 
 Post URLs come from the file name (`permalink: /blog/:title/`), so name new posts after their title, e.g.
 `2026-12-26-one-hand-pick-and-place.md`.
