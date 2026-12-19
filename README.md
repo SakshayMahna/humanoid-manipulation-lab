@@ -42,10 +42,9 @@ open it.
 | Path | Contents |
 |---|---|
 | [`pick_place/`](pick_place/) | The pick-and-place task |
-| [`scripts/`](scripts/) | Scripts that record the images for the blog |
-| [`docs` branch](https://github.com/SakshayMahna/humanoid-manipulation-lab/tree/docs) | The blog (Jekyll, GitHub Pages) |
+| [`docs` branch](https://github.com/SakshayMahna/humanoid-manipulation-lab/tree/docs) | The blog (Jekyll, GitHub Pages) and the scripts that record its images |
 
-To work on the blog, or to run the scripts, check out the `docs` branch into `docs/`:
+To work on the blog or run its scripts, check out the `docs` branch into `docs/`:
 
 ```bash
 git fetch origin docs:docs
