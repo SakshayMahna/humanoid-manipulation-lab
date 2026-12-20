@@ -9,7 +9,13 @@ SKY_HORIZON = [0.98, 0.80, 0.66]
 FLOOR_LIGHT = [0.30, 0.52, 0.58]
 FLOOR_DARK = [0.22, 0.42, 0.49]
 FLOOR_LINES = [0.55, 0.75, 0.78]
-HAND_COLOR = [0.2, 0.2, 0.2, 1]
+
+HAND_COLOR = [0.20, 0.20, 0.20, 1]
+OBJECT_COLORS = {
+    "table": [0.72, 0.52, 0.36, 1],
+    "cube": [0.85, 0.10, 0.18, 1],
+    "target": [0.20, 0.65, 0.35, 1],
+}
 
 # name: (position, target), in metres; x forward, y left, z up
 CAMERAS = {
@@ -21,8 +27,8 @@ CAMERAS = {
 }
 
 
-def add_style(spec):
-    """Colour the sky, floor and hand, and soften the light."""
+def color_background(spec):
+    """Colour the sky and the floor."""
     for texture in spec.textures:
         if texture.type == mujoco.mjtTexture.mjTEXTURE_SKYBOX:
             texture.rgb1, texture.rgb2 = SKY_HORIZON, SKY_TOP
@@ -30,17 +36,31 @@ def add_style(spec):
             texture.rgb1, texture.rgb2 = FLOOR_LIGHT, FLOOR_DARK
             texture.markrgb = FLOOR_LINES
     spec.material("groundplane").reflectance = 0.08
-
     spec.visual.rgba.haze = [*SKY_HORIZON, 1]
+
+
+def color_objects(spec):
+    """Colour the hand, and the objects by name."""
+    for geom in spec.geoms:
+        if geom.name in OBJECT_COLORS:
+            geom.rgba = OBJECT_COLORS[geom.name]
+        elif geom.parent.name.startswith("hand_"):
+            geom.rgba = HAND_COLOR
+
+
+def soften_light(spec):
+    """Dim the headlight and sharpen the shadows."""
     spec.visual.headlight.ambient = [0.3, 0.3, 0.3]
     spec.visual.headlight.diffuse = [0.3, 0.3, 0.3]
     spec.visual.headlight.specular = [0.1, 0.1, 0.1]
     spec.visual.quality.shadowsize = 4096
 
-    for body in spec.bodies:
-        if body.name.startswith("hand_"):
-            for geom in body.geoms:
-                geom.rgba = HAND_COLOR
+
+def add_style(spec):
+    """Apply all the colours and the light."""
+    color_background(spec)
+    color_objects(spec)
+    soften_light(spec)
 
 
 def look_at(position, target):
