@@ -1,5 +1,5 @@
 title: Humanoid Manipulation Lab
-description: "Notes on teaching a humanoid robot to handle objects: a Unitree G1 in MuJoCo, starting with one-hand pick and place learned with ACT, explained step by step with code."
+description: "Notes on learning bimanual humanoid manipulation: a Unitree G1 in MuJoCo, starting with one-hand pick and place learned with ACT, explained step by step with code."
 url: "https://sakshaymahna.github.io"
 baseurl: "/humanoid-manipulation-lab"
 repository: "SakshayMahna/humanoid-manipulation-lab"
