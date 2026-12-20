@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / "pick_place"))
 
-import scene  # noqa: E402
+from robot import RIGHT, build_robot  # noqa: E402
 from view_utils import add_cameras, add_style  # noqa: E402
 
 IMAGES = ROOT / "docs/assets/images/week-1"
@@ -26,12 +26,8 @@ STAND_TOP = 0.70
 
 
 def build_model(with_cube):
-    """The scene from scene.py, with a cube and a stand below the hand if asked."""
-    spec = mujoco.MjSpec.from_file(str(scene.G1_XML))
-    scene.fix_base(spec)
-    scene.attach_hand(spec)
-    scene.add_hand_motor(spec, "hand_thumb", scene.THUMB_JOINTS, scene.THUMB_GAIN)
-    scene.add_hand_motor(spec, "hand_fingers", scene.FINGER_JOINTS, scene.FINGER_GAIN)
+    """The robot, with a cube and a stand below the right hand if asked."""
+    spec = build_robot()
     add_style(spec)
     add_cameras(spec)
     spec.visual.global_.offwidth, spec.visual.global_.offheight = 1280, 960
@@ -58,8 +54,8 @@ class Recorder:
         mujoco.mj_forward(model, self.data)
 
     def hand(self, torque):
-        self.data.actuator("hand_thumb").ctrl = torque
-        self.data.actuator("hand_fingers").ctrl = torque
+        self.data.actuator(RIGHT.thumb_motor).ctrl = torque
+        self.data.actuator(RIGHT.finger_motor).ctrl = torque
 
     def run(self, seconds, elbow=None, record=True):
         start = self.data.actuator("right_elbow_joint").ctrl[0]
