@@ -70,4 +70,4 @@ git worktree add docs docs
 
 ## License
 
-[MIT](LICENSE) for the code in this repository. Third-party code keeps its own license.
+[BSD 3-Clause](LICENSE) for the code in this repository. Third-party code keeps its own license.
