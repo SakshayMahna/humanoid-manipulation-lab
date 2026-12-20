@@ -1,13 +1,16 @@
 # Humanoid Manipulation Lab
 
-Teaching a humanoid robot to handle objects, one step at a time: a Unitree G1 in MuJoCo, starting with a one-hand
-pick and place learned with ACT (Action Chunking with Transformers).
+Learning bimanual humanoid manipulation, one step at a time: a Unitree G1 in MuJoCo, starting with a one-hand pick and
+place learned with ACT (Action Chunking with Transformers).
 
 Blog: **[sakshaymahna.github.io/humanoid-manipulation-lab](https://sakshaymahna.github.io/humanoid-manipulation-lab/)**
 
 ## What this is
 
-The robot stands at a table, picks up a cube with its right hand and places it on a target. The base is fixed, so the
+The goal is manipulation with both hands. The first step uses one arm, to get the whole pipeline working on a simple
+task before adding the second.
+
+In this first task, the robot stands at a table, picks up a cube with its right hand and places it on a target. The base is fixed, so the
 problem is only about the arm and the hand. A scripted controller will record demonstrations, and ACT will learn the
 task from them.
 
