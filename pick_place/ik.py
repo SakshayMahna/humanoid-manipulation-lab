@@ -33,7 +33,7 @@ POSITION_TOLERANCE = 0.001  # m
 ROTATION_TOLERANCE = 0.01  # rad
 
 
-def palm_down(tilt=20, yaw=15):
+def palm_down(tilt=20, yaw=0):
     """Hand rotation with the palm down, in degrees: tilt lowers the fingers, yaw turns them left."""
     tilt, yaw = np.deg2rad([tilt, yaw])
     fingers = [np.cos(tilt) * np.cos(yaw), np.cos(tilt) * np.sin(yaw), -np.sin(tilt)]

@@ -17,8 +17,8 @@ ACT will learn the task from them. The same task will then be learned with reinf
 The right hand is Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the
 four fingers.
 
-Status: the scene is built (robot, hand, table, cube and target), and inverse kinematics moves the hand to a chosen
-pose. Next is the scripted controller that does the whole pick and place.
+Status: a scripted controller picks up the cube and places it on the target. Next is the environment for recording
+demonstrations. Planned work is in the [issues](https://github.com/SakshayMahna/humanoid-manipulation-lab/issues).
 
 ## Setup
 
@@ -34,10 +34,11 @@ git -C 3p/mujoco_menagerie sparse-checkout set unitree_g1
 git clone --depth 1 --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_ros.git 3p/unitree_ros
 git -C 3p/unitree_ros sparse-checkout set robots/dexterous_hand_description
 
-uv run python pick_place/scene.py
+uv run python pick_place/scene.py         # look at the scene
+uv run python pick_place/run_scripted.py  # watch the scripted pick and place
 ```
 
-In the viewer, `[` and `]` switch cameras. Set `hand_thumb` and `hand_fingers` to 0.3 to close the hand and -0.3 to
+In the viewer, `[` and `]` switch cameras and Backspace restarts. In the first one, set `hand_thumb` and `hand_fingers` to 0.3 to close the hand and -0.3 to
 open it.
 
 ## Repository layout

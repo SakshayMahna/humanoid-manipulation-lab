@@ -11,7 +11,7 @@ G1_XML = THIRD_PARTY / "mujoco_menagerie/unitree_g1/scene.xml"
 HAND_URDF = THIRD_PARTY / "unitree_ros/robots/dexterous_hand_description/dex2_5/Right_Hand.urdf"
 
 HAND_OFFSET = [0.0415, 0, 0]  # wrist to hand, in metres
-GRIP_OFFSET = [0.08, 0.04, 0.005]  # palm to the point between thumb and fingers
+GRIP_OFFSET = [0.065, 0.045, 0.005]  # palm to the point between thumb and fingers
 THUMB_JOINTS = ["hand_right_11_joint", "hand_right_12_joint"]
 FINGER_JOINTS = [f"hand_right_{finger}{part}_joint" for finger in (2, 3, 4, 5) for part in (1, 2)]
 
