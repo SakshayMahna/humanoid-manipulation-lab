@@ -12,10 +12,8 @@ fastest halfway, at 1.5 (q1 - q0) / T, so a larger T gives a gentler motion.
 import numpy as np
 
 from ik import ArmIK
-from robot import MOTOR_TORQUE
+from robot import CONTROL_HZ, MOTOR_TORQUE
 from scene import TABLE_HEIGHT, TARGET_XY
-
-CONTROL_HZ = 50
 
 # Height of the grip point above the table, in metres.
 HOVER = 0.15

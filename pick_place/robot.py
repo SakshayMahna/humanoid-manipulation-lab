@@ -9,6 +9,8 @@ THIRD_PARTY = Path(__file__).parent.parent / "3p"
 G1_XML = THIRD_PARTY / "mujoco_menagerie/unitree_g1/scene.xml"
 HAND_DIR = THIRD_PARTY / "unitree_ros/robots/dexterous_hand_description/dex2_5"
 
+CONTROL_HZ = 50  # actions per second
+
 ARM_PARTS = ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_roll", "wrist_pitch", "wrist_yaw")
 HAND_OFFSET = [0.0415, 0, 0]  # wrist to hand, in metres
 GRIP_OFFSET = [0.065, 0.045, 0.005]  # palm to the point between thumb and fingers, right hand

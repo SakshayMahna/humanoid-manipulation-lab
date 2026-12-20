@@ -2,9 +2,9 @@
 
 import mujoco
 
-from robot import RIGHT
+from robot import CONTROL_HZ, RIGHT
 from scene import build_model
-from scripted_policy import CONTROL_HZ, ScriptedPolicy
+from scripted_policy import ScriptedPolicy
 from view_utils import view
 
 
