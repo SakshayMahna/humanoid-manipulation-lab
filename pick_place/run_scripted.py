@@ -2,14 +2,15 @@
 
 import mujoco
 
+from robot import RIGHT
 from scene import build_model
-from scripted_policy import CONTROL_HZ, MOTORS, plan
+from scripted_policy import CONTROL_HZ, ScriptedPolicy
 from view_utils import view
 
 
-def play(model, data, actions):
-    """Open the viewer and send the actions to the motors, holding the last one."""
-    motors = [model.actuator(name).id for name in MOTORS]
+def play(model, data, arm, actions):
+    """Open the viewer and send the actions to one arm, holding the last one."""
+    motors = [model.actuator(name).id for name in arm.motors]
 
     def control(model, data):
         step = min(int(data.time * CONTROL_HZ), len(actions) - 1)
@@ -23,7 +24,7 @@ def main():
     model = build_model()
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
-    play(model, data, plan(model, data))
+    play(model, data, RIGHT, ScriptedPolicy(model, RIGHT).plan(data))
 
 
 if __name__ == "__main__":

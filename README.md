@@ -14,8 +14,8 @@ In this first task, the robot stands at a table, picks up a cube with its right 
 base is fixed, so the problem is only about the arm and the hand. A scripted controller will record demonstrations, and
 ACT will learn the task from them. The same task will then be learned with reinforcement learning and compared with ACT.
 
-The right hand is Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the
-four fingers.
+Both hands are Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the four
+fingers.
 
 Status: a scripted controller picks up the cube and places it on the target. Next is the environment for recording
 demonstrations. Planned work is in the [issues](https://github.com/SakshayMahna/humanoid-manipulation-lab/issues).
@@ -38,8 +38,8 @@ uv run python pick_place/scene.py         # look at the scene
 uv run python pick_place/run_scripted.py  # watch the scripted pick and place
 ```
 
-In the viewer, `[` and `]` switch cameras and Backspace restarts. In the first one, set `hand_thumb` and `hand_fingers` to 0.3 to close the hand and -0.3 to
-open it.
+In the viewer, `[` and `]` switch cameras and Backspace restarts. In `scene.py`, set `hand_right_thumb` and
+`hand_right_fingers` to 0.3 to close the right hand and -0.3 to open it. The left hand has the same two.
 
 ## Repository layout
 
