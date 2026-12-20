@@ -17,8 +17,8 @@ ACT will learn the task from them. The same task will then be learned with reinf
 The right hand is Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the
 four fingers.
 
-Status: the scene is built (robot, hand, table, cube and target), and the hand opens, closes and holds a cube. Next is
-inverse kinematics, to move the hand to a chosen pose.
+Status: the scene is built (robot, hand, table, cube and target), and inverse kinematics moves the hand to a chosen
+pose. Next is the scripted controller that does the whole pick and place.
 
 ## Setup
 

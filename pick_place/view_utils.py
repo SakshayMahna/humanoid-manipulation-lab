@@ -84,6 +84,6 @@ def add_cameras(spec):
     spec.visual.global_.elevation = -20
 
 
-def view(model):
+def view(model, data=None):
     """Open the viewer: [ and ] switch cameras, Esc returns to the mouse."""
-    mujoco.viewer.launch(model)
+    mujoco.viewer.launch(model, data)

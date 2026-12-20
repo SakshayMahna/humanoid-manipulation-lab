@@ -11,6 +11,7 @@ G1_XML = THIRD_PARTY / "mujoco_menagerie/unitree_g1/scene.xml"
 HAND_URDF = THIRD_PARTY / "unitree_ros/robots/dexterous_hand_description/dex2_5/Right_Hand.urdf"
 
 HAND_OFFSET = [0.0415, 0, 0]  # wrist to hand, in metres
+GRIP_OFFSET = [0.08, 0.04, 0.005]  # palm to the point between thumb and fingers
 THUMB_JOINTS = ["hand_right_11_joint", "hand_right_12_joint"]
 FINGER_JOINTS = [f"hand_right_{finger}{part}_joint" for finger in (2, 3, 4, 5) for part in (1, 2)]
 
@@ -28,7 +29,7 @@ JOINT_ARMATURE = 0.001
 TABLE_HEIGHT = 0.75
 TABLE_THICKNESS = 0.04
 CUBE_SIZE = 0.05
-CUBE_XY = [0.32, -0.25]
+CUBE_XY = [0.30, -0.20]
 TARGET_XY = [0.32, -0.05]
 
 
@@ -47,6 +48,7 @@ def attach_hand(spec):
             spec.delete(geom)
 
     hand = mujoco.MjSpec.from_file(str(HAND_URDF))
+    hand.body("right_0_link").add_site(name="grip", pos=GRIP_OFFSET)
     mount = wrist.add_frame(pos=HAND_OFFSET)
     mount.attach_body(hand.body("right_0_link"), "hand_", "")
 
@@ -63,6 +65,12 @@ def add_hand_motor(spec, name, joint_names, gain):
     motor = spec.add_actuator(name=name, target=name, trntype=mujoco.mjtTrn.mjTRN_TENDON)
     motor.set_to_motor()
     motor.ctrlrange = [-MOTOR_TORQUE, MOTOR_TORQUE]
+
+
+def compensate_gravity(spec):
+    """Cancel the robot's own weight, so the arm does not sag."""
+    for body in spec.bodies:
+        body.gravcomp = 1
 
 
 def add_table(spec):
@@ -109,6 +117,7 @@ def build_model():
     attach_hand(spec)
     add_hand_motor(spec, "hand_thumb", THUMB_JOINTS, THUMB_GAIN)
     add_hand_motor(spec, "hand_fingers", FINGER_JOINTS, FINGER_GAIN)
+    compensate_gravity(spec)
     add_table(spec)
     add_cube(spec)
     add_target(spec)
