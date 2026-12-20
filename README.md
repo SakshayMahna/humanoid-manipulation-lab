@@ -10,9 +10,9 @@ Blog: **[sakshaymahna.github.io/humanoid-manipulation-lab](https://sakshaymahna.
 The goal is manipulation with both hands. The first step uses one arm, to get the whole pipeline working on a simple
 task before adding the second.
 
-In this first task, the robot stands at a table, picks up a cube with its right hand and places it on a target. The base is fixed, so the
-problem is only about the arm and the hand. A scripted controller will record demonstrations, and ACT will learn the
-task from them.
+In this first task, the robot stands at a table, picks up a cube with its right hand and places it on a target. The
+base is fixed, so the problem is only about the arm and the hand. A scripted controller will record demonstrations, and
+ACT will learn the task from them. The same task will then be learned with reinforcement learning and compared with ACT.
 
 The right hand is Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the
 four fingers.
