@@ -12,8 +12,13 @@ HAND_DIR = THIRD_PARTY / "unitree_ros/robots/dexterous_hand_description/dex2_5"
 CONTROL_HZ = 50  # actions per second
 
 ARM_PARTS = ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_roll", "wrist_pitch", "wrist_yaw")
+
+# Stiffness and damping Unitree uses on the real arm (xr_teleoperate).
+ARM_GAINS = (80, 3)  # kp, kd
+WRIST_GAINS = (40, 1.5)
+
 HAND_OFFSET = [0.0415, 0, 0]  # wrist to hand, in metres
-GRIP_OFFSET = [0.065, 0.045, 0.005]  # palm to the point between thumb and fingers, right hand
+GRIP_OFFSET = [0.075, 0.045, 0.005]  # palm to the point between thumb and fingers, right hand
 
 # Real hand: one motor for the thumb, one for all four fingers, torque control only.
 THUMB = ("11", "12")
@@ -26,6 +31,9 @@ THUMB_GAIN = 2.0  # joint torque per motor torque
 FINGER_GAIN = 1.0
 JOINT_DAMPING = 0.1
 JOINT_ARMATURE = 0.001
+
+# Our guess: Unitree's simulator pulls both joints equally, but then the fingers fold shut.
+TIP_SHARE = 0.4  # pull on the end joint, compared with the first joint
 
 
 class Arm:
@@ -46,6 +54,15 @@ class Arm:
         fingers = [np.cos(tilt) * np.cos(yaw), self.mirror * np.cos(tilt) * np.sin(yaw), -np.sin(tilt)]
         thumb = [-np.sin(yaw), self.mirror * np.cos(yaw), 0]
         return np.column_stack([fingers, np.cross(thumb, fingers), thumb])
+
+    def set_gains(self, spec):
+        """Set the motors to torque = kp (target - angle) - kd speed."""
+        for name in self.joints:
+            kp, kd = WRIST_GAINS if "wrist" in name else ARM_GAINS
+            motor = spec.actuator(name)
+            motor.gainprm[0] = kp
+            motor.biasprm[1] = -kp
+            motor.biasprm[2] = -kd
 
     def add_hand(self, spec):
         """Replace the rubber hand with the Dex2/5 and its two motors."""
@@ -71,7 +88,8 @@ class Arm:
             joint.damping = [JOINT_DAMPING, 0, 0]
             joint.armature = JOINT_ARMATURE
             closing = np.sign(sum(joint.range))  # open at 0, closed at the other limit
-            tendon.wrap_joint(joint.name, closing * gain)
+            share = TIP_SHARE if part.endswith("2") else 1
+            tendon.wrap_joint(joint.name, closing * gain * share)
 
         motor = spec.add_actuator(name=name, target=name, trntype=mujoco.mjtTrn.mjTRN_TENDON)
         motor.set_to_motor()
@@ -98,7 +116,8 @@ def build_robot():
     """Return the robot on an empty floor, ready for more objects."""
     spec = mujoco.MjSpec.from_file(str(G1_XML))
     fix_base(spec)
-    LEFT.add_hand(spec)
-    RIGHT.add_hand(spec)
+    for arm in (LEFT, RIGHT):
+        arm.set_gains(spec)
+        arm.add_hand(spec)
     compensate_gravity(spec)
     return spec

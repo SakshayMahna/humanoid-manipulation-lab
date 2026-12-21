@@ -9,7 +9,7 @@ from view_utils import add_cameras, add_style, view
 TABLE_HEIGHT = 0.75
 TABLE_THICKNESS = 0.04
 CUBE_SIZE = 0.05
-CUBE_XY = [0.30, -0.20]
+CUBE_XY = [0.28, -0.20]
 TARGET_XY = [0.32, -0.05]
 
 

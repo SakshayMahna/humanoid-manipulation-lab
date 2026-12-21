@@ -17,8 +17,8 @@ ACT will learn the task from them. The same task will then be learned with reinf
 Both hands are Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the four
 fingers.
 
-Status: a scripted controller picks up the cube and places it on the target. Next are realistic arm gains, then
-recording demonstrations. Planned work is in the [issues](https://github.com/SakshayMahna/humanoid-manipulation-lab/issues).
+Status: a scripted controller picks up the cube and places it on the target. Next is a map of
+where the arm can reach, then recording demonstrations. Planned work is in the [issues](https://github.com/SakshayMahna/humanoid-manipulation-lab/issues).
 
 ## Setup
 
