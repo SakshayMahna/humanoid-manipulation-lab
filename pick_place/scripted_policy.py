@@ -13,7 +13,7 @@ import numpy as np
 
 from ik import ArmIK
 from robot import CONTROL_HZ, MOTOR_TORQUE
-from scene import TABLE_HEIGHT, TARGET_XY
+from scene import TABLE_HEIGHT, TARGET_XY, turn_of
 
 # Height of the grip point above the table, in metres.
 HOVER = 0.15
@@ -41,13 +41,6 @@ def waypoints(cube_xy, cube_turn, target_xy):
         (target_xy, GRASP, 0, OPEN, 0.6),  # let go
         (target_xy, HOVER, 0, OPEN, 1.0),  # move away
     ]
-
-
-def turn_of(cube):
-    """Return how far the cube is turned, in degrees. Every 90 degrees it looks the same."""
-    x_axis = cube.xmat.reshape(3, 3)[:, 0]
-    turn = np.degrees(np.arctan2(x_axis[1], x_axis[0]))
-    return (turn + 45) % 90 - 45
 
 
 class ScriptedPolicy:

@@ -1,6 +1,7 @@
 """The manipulation scene: the robot at a table with a cube and a target."""
 
 import mujoco
+import numpy as np
 
 from robot import build_robot
 from view_utils import add_cameras, add_style, view
@@ -9,8 +10,10 @@ from view_utils import add_cameras, add_style, view
 TABLE_HEIGHT = 0.75
 TABLE_THICKNESS = 0.04
 CUBE_SIZE = 0.05
+CUBE_REST_HEIGHT = TABLE_HEIGHT + CUBE_SIZE / 2  # centre of the cube on the table
 CUBE_XY = [0.28, -0.20]
 TARGET_XY = [0.32, -0.05]
+TARGET_RADIUS = 0.05
 
 
 def add_table(spec):
@@ -26,7 +29,7 @@ def add_table(spec):
 def add_cube(spec):
     """Add the cube, free to move, resting on the table."""
     half = CUBE_SIZE / 2
-    cube = spec.worldbody.add_body(name="cube", pos=[*CUBE_XY, TABLE_HEIGHT + half])
+    cube = spec.worldbody.add_body(name="cube", pos=[*CUBE_XY, CUBE_REST_HEIGHT])
     cube.add_freejoint(name="cube")
     cube.add_geom(
         name="cube",
@@ -44,7 +47,7 @@ def add_target(spec):
         name="target",
         type=mujoco.mjtGeom.mjGEOM_CYLINDER,
         pos=[*TARGET_XY, TABLE_HEIGHT],
-        size=[0.05, 0.001, 0],
+        size=[TARGET_RADIUS, 0.001, 0],
         contype=0,
         conaffinity=0,
     )
@@ -59,6 +62,19 @@ def build_model():
     add_style(spec)
     add_cameras(spec)
     return spec.compile()
+
+
+def place_cube(data, xy, turn):
+    """Put the cube on the table, turned by some degrees."""
+    half_turn = np.deg2rad(turn) / 2
+    data.joint("cube").qpos = [*xy, CUBE_REST_HEIGHT, np.cos(half_turn), 0, 0, np.sin(half_turn)]
+
+
+def turn_of(cube):
+    """Return how far the cube is turned, in degrees. Every 90 degrees it looks the same."""
+    x_axis = cube.xmat.reshape(3, 3)[:, 0]
+    turn = np.degrees(np.arctan2(x_axis[1], x_axis[0]))
+    return (turn + 45) % 90 - 45
 
 
 def main():

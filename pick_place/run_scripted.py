@@ -2,29 +2,27 @@
 
 import mujoco
 
-from robot import CONTROL_HZ, RIGHT
-from scene import build_model
+from env import PickPlaceEnv
+from robot import CONTROL_HZ
 from scripted_policy import ScriptedPolicy
 from view_utils import view
 
 
-def play(model, data, arm, actions):
-    """Open the viewer and send the actions to one arm, holding the last one."""
-    motors = [model.actuator(name).id for name in arm.motors]
+def play(env, actions):
+    """Open the viewer and send the actions to the arm, holding the last one."""
 
     def control(model, data):
         step = min(int(data.time * CONTROL_HZ), len(actions) - 1)
-        data.ctrl[motors] = actions[step]
+        data.ctrl[env.motors] = actions[step]
 
     mujoco.set_mjcb_control(control)
-    view(model, data)
+    view(env.model, env.data)
 
 
 def main():
-    model = build_model()
-    data = mujoco.MjData(model)
-    mujoco.mj_forward(model, data)
-    play(model, data, RIGHT, ScriptedPolicy(model, RIGHT).plan(data))
+    env = PickPlaceEnv()
+    mujoco.mj_forward(env.model, env.data)  # no reset, so Backspace restarts from the same cube
+    play(env, ScriptedPolicy(env.model, env.arm).plan(env.data))
 
 
 if __name__ == "__main__":

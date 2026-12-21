@@ -4,11 +4,10 @@ import mujoco
 import numpy as np
 
 from robot import CONTROL_HZ, RIGHT
-from scene import CUBE_SIZE, CUBE_XY, TABLE_HEIGHT, TARGET_XY, build_model
+from scene import CUBE_REST_HEIGHT, CUBE_XY, TARGET_RADIUS, TARGET_XY, build_model, place_cube, turn_of
 
 CUBE_RANGE = 0.05  # m, each way from CUBE_XY
-CUBE_TURN = np.pi / 4  # rad, each way
-TARGET_RADIUS = 0.05  # m
+CUBE_TURN = 45  # degrees, each way
 REST_TOLERANCE = 0.005  # m
 
 
@@ -25,13 +24,11 @@ class PickPlaceEnv:
     def reset(self, seed=None):
         """Put the cube at a random place and angle."""
         rng = np.random.default_rng(seed)
-        x, y = CUBE_XY + rng.uniform(-CUBE_RANGE, CUBE_RANGE, 2)
+        xy = CUBE_XY + rng.uniform(-CUBE_RANGE, CUBE_RANGE, 2)
         turn = rng.uniform(-CUBE_TURN, CUBE_TURN)
 
         mujoco.mj_resetData(self.model, self.data)
-        cube = self.data.joint("cube")
-        cube.qpos[:2] = x, y
-        cube.qpos[3:] = np.cos(turn / 2), 0, 0, np.sin(turn / 2)  # quaternion, turned about z
+        place_cube(self.data, xy, turn)
         mujoco.mj_forward(self.model, self.data)
         return self.observe()
 
@@ -42,15 +39,17 @@ class PickPlaceEnv:
         return self.observe()
 
     def observe(self):
-        """Return 14 numbers: 7 arm angles, 2 hand motors, cube position, target position."""
+        """Return 16 numbers: 7 arm angles, 2 hand motors, cube position, cube turn (sin, cos), target position."""
         motors = self.data.actuator_length[self.motors]
-        return np.concatenate([motors, self.data.body("cube").xpos, TARGET_XY])
+        cube = self.data.body("cube")
+        turn = 4 * np.deg2rad(turn_of(cube))  # times 4: the same after every quarter turn, without a jump
+        return np.concatenate([motors, cube.xpos, [np.sin(turn), np.cos(turn)], TARGET_XY])
 
     def success(self):
         """Is the cube resting on the target, with the hand off it?"""
         position = self.data.body("cube").xpos
         near = np.linalg.norm(position[:2] - TARGET_XY) < TARGET_RADIUS
-        resting = abs(position[2] - (TABLE_HEIGHT + CUBE_SIZE / 2)) < REST_TOLERANCE
+        resting = abs(position[2] - CUBE_REST_HEIGHT) < REST_TOLERANCE
 
         cube, table = self.model.geom("cube").id, self.model.geom("table").id
         touching = set()
