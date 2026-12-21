@@ -7,7 +7,7 @@ from robot import CONTROL_HZ, RIGHT
 from scene import CUBE_REST_HEIGHT, CUBE_XY, TARGET_RADIUS, TARGET_XY, build_model, place_cube, turn_of
 
 CUBE_RANGE = 0.05  # m, each way from CUBE_XY
-CUBE_TURN = 45  # degrees, each way
+CUBE_TURN = 20  # degrees, each way, the arm can follow all of these (reachability.py)
 REST_TOLERANCE = 0.005  # m
 
 

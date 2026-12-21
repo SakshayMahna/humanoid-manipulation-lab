@@ -53,11 +53,7 @@ class ScriptedPolicy:
     def plan(self, data, target_xy=TARGET_XY):
         """Return the actions for the whole task, one row per control step, or None if out of reach."""
         cube = data.body("cube")
-        for part in (1, 0.8, 0.6, 0.4, 0.2, 0):  # turn the hand with the cube, as far as it can reach
-            actions = self.follow(data.qpos, waypoints(cube.xpos[:2], part * turn_of(cube), target_xy + PLACE_SHIFT))
-            if actions is not None:
-                return actions
-        return None
+        return self.follow(data.qpos, waypoints(cube.xpos[:2], turn_of(cube), target_xy + PLACE_SHIFT))
 
     def follow(self, qpos, path):
         """Return the actions that go through the waypoints, or None if one is out of reach."""
