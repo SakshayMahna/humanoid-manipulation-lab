@@ -21,3 +21,6 @@ runs/**/*.mp4
 
 # Private working notes (ideas, discussions, plan): kept local
 PLAN.md
+
+# Recorded demonstrations (make them again with pick_place/record_demos.py)
+/data/
