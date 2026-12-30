@@ -107,9 +107,15 @@ def fix_base(spec):
 
 
 def compensate_gravity(spec):
-    """Cancel the robot's own weight, so the arms do not sag."""
+    """Cancel the robot's own weight, through the arm motors as on the real robot."""
     for body in spec.bodies:
         body.gravcomp = 1
+    for arm in (LEFT, RIGHT):
+        for name in arm.joints:
+            joint = spec.joint(name)
+            joint.actgravcomp = True  # counts against the motor's torque limit
+            joint.actfrcrange = spec.actuator(name).forcerange
+            joint.actfrclimited = mujoco.mjtLimited.mjLIMITED_TRUE
 
 
 def build_robot():
