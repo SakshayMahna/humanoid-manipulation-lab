@@ -17,8 +17,9 @@ ACT will learn the task from them. The same task will then be learned with reinf
 Both hands are Unitree's five-finger Dex2/5: ten joints driven by two motors, one for the thumb and one for the four
 fingers.
 
-Status: a scripted controller picks up the cube and places it on the target. Next is
-recording demonstrations. Planned work is in the [issues](https://github.com/SakshayMahna/humanoid-manipulation-lab/issues).
+Status: a scripted controller picks up the cube and places it on the target, and 50 of its runs are saved as
+demonstrations. Next is learning from them with ACT.
+Planned work is in the [issues](https://github.com/SakshayMahna/humanoid-manipulation-lab/issues).
 
 ## Setup
 
@@ -34,14 +35,18 @@ git -C 3p/mujoco_menagerie sparse-checkout set unitree_g1
 git clone --depth 1 --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_ros.git 3p/unitree_ros
 git -C 3p/unitree_ros sparse-checkout set robots/dexterous_hand_description
 
-uv run python pick_place/scene.py         # look at the scene
-uv run python pick_place/run_scripted.py  # watch the scripted pick and place
+uv run python pick_place/scene.py              # look at the scene
+uv run python pick_place/run_scripted.py       # watch the scripted pick and place
 uv run python pick_place/evaluate_scripted.py  # measure its success rate
-uv run python pick_place/reachability.py  # map where the arm can reach
+uv run python pick_place/reachability.py       # map where the arm can reach
+uv run python pick_place/record_demos.py       # save 50 demonstrations to data/demos.npz
+uv run python pick_place/replay_demo.py        # replay one, check it matches, and watch it
 ```
 
 In the viewer, `[` and `]` switch cameras and Backspace restarts. In `scene.py`, set `hand_right_thumb` and
 `hand_right_fingers` to 0.3 to close the right hand and -0.3 to open it. The left hand has the same two.
+
+To check and format the code: `uv run ruff check` and `uv run ruff format`.
 
 ## Repository layout
 

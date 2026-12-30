@@ -1,5 +1,7 @@
 """Replay a saved demo: check that it gives the same run again, then show it in the viewer.
 
+Run from the repository root:
+
     uv run python pick_place/replay_demo.py 3  # the demo number, 0 by default
 """
 
@@ -16,7 +18,7 @@ def check(env, demos, index):
     """Run the saved actions from the saved start, and return the largest difference from the saved observations."""
     observation = env.reset(int(demos["seeds"][index]))
     difference = 0.0
-    for saved, action in zip(demos["observations"][index], demos["actions"][index]):
+    for saved, action in zip(demos["observations"][index], demos["actions"][index], strict=True):
         difference = max(difference, np.abs(observation - saved).max())
         observation = env.step(action)
     return difference, env.success()

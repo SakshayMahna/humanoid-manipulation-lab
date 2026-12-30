@@ -39,7 +39,7 @@ def main():
             seeds.append(seed)
         seed += 1
 
-    observations, actions, states = (np.array(part) for part in zip(*demos))
+    observations, actions, states = (np.array(part) for part in zip(*demos, strict=True))
     FILE.parent.mkdir(exist_ok=True)
     np.savez_compressed(FILE, observations=observations, actions=actions, states=states, seeds=seeds)
     print(f"{len(demos)} demos from {seed - FIRST_SEED} runs, saved to {FILE}")
