@@ -23,4 +23,6 @@ Post URLs come from the file name (`permalink: /blog/:title/`), so name new post
 
 ## Posts
 
-None yet.
+| Week | Post |
+|---|---|
+| 1 | [One-Hand Pick and Place](https://sakshaymahna.github.io/humanoid-manipulation-lab/blog/one-hand-pick-and-place/) |
