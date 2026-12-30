@@ -1,5 +1,7 @@
 """Make a small grid video of a few recorded demonstrations, replayed from their saved states. Needs ffmpeg.
 
+Run from the repository root:
+
     uv run python pick_place/record_demos.py  # first, if data/demos.npz is missing
     uv run python docs/_scripts/demo_collage.py
 """

@@ -1,5 +1,7 @@
 """Record the scripted pick and place, once with each arm. Needs ffmpeg.
 
+Run from the repository root:
+
     uv run python docs/_scripts/pick_place_video.py
 """
 
@@ -13,9 +15,9 @@ import numpy as np
 ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / "pick_place"))
 
-from robot import LEFT, RIGHT  # noqa: E402
+from robot import CONTROL_HZ, LEFT, RIGHT  # noqa: E402
 from scene import CUBE_XY, TARGET_XY, build_model  # noqa: E402
-from scripted_policy import CONTROL_HZ, ScriptedPolicy  # noqa: E402
+from scripted_policy import ScriptedPolicy  # noqa: E402
 
 VIDEOS = ROOT / "docs/assets/videos"
 WIDTH, HEIGHT = 1280, 720
@@ -36,6 +38,7 @@ def camera(arm):
 
 
 def record(arm):
+    """Film one pick and place with this arm, on its own side of the table."""
     model = build_model()
     model.vis.global_.offwidth, model.vis.global_.offheight = WIDTH, HEIGHT
     target = on_side(arm, TARGET_XY)
@@ -51,12 +54,10 @@ def record(arm):
     physics_steps = round(1 / CONTROL_HZ / model.opt.timestep)
 
     path = VIDEOS / f"pick_place_{arm.side}.mp4"
-    ffmpeg = subprocess.Popen(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-         "-s", f"{WIDTH}x{HEIGHT}", "-r", str(CONTROL_HZ), "-i", "-",
-         "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)],
-        stdin=subprocess.PIPE,
-    )
+    command = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24"]
+    command += ["-s", f"{WIDTH}x{HEIGHT}", "-r", str(CONTROL_HZ), "-i", "-"]
+    command += ["-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path)]
+    ffmpeg = subprocess.Popen(command, stdin=subprocess.PIPE)
     view, highest = camera(arm), 0
     with mujoco.Renderer(model, HEIGHT, WIDTH) as renderer:
         for action in actions:
@@ -70,8 +71,10 @@ def record(arm):
         sys.exit("ffmpeg failed")
 
     miss = 100 * np.linalg.norm(data.body("cube").xpos[:2] - target)
-    print(f"{path.relative_to(ROOT)}: {path.stat().st_size / 1e6:.1f} MB, "
-          f"cube lifted to {highest:.2f} m, placed {miss:.1f} cm from the target")
+    print(
+        f"{path.relative_to(ROOT)}: {path.stat().st_size / 1e6:.1f} MB, "
+        f"cube lifted to {highest:.2f} m, placed {miss:.1f} cm from the target"
+    )
 
 
 if __name__ == "__main__":

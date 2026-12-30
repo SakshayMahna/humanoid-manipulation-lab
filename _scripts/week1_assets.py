@@ -1,5 +1,7 @@
 """Record the hand GIFs: opening and closing, and holding then dropping a cube.
 
+Run from the repository root:
+
     uv run python docs/_scripts/week1_assets.py
 """
 
@@ -35,10 +37,20 @@ def build_model(with_cube):
     if with_cube:
         cube = spec.worldbody.add_body(name="cube")
         cube.add_freejoint(name="cube")
-        cube.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[CUBE_HALF_SIZE] * 3, mass=0.05,
-                      rgba=[0.85, 0.10, 0.18, 1], condim=4, friction=[1, 0.01, 0.001])
-        spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, pos=[0.34, -0.10, STAND_TOP / 2],
-                                size=[0.13, STAND_TOP / 2, 0], rgba=[0.95, 0.93, 0.88, 1])
+        cube.add_geom(
+            type=mujoco.mjtGeom.mjGEOM_BOX,
+            size=[CUBE_HALF_SIZE] * 3,
+            mass=0.05,
+            rgba=[0.85, 0.10, 0.18, 1],
+            condim=4,
+            friction=[1, 0.01, 0.001],
+        )
+        spec.worldbody.add_geom(
+            type=mujoco.mjtGeom.mjGEOM_CYLINDER,
+            pos=[0.34, -0.10, STAND_TOP / 2],
+            size=[0.13, STAND_TOP / 2, 0],
+            rgba=[0.95, 0.93, 0.88, 1],
+        )
     return spec.compile()
 
 
@@ -54,10 +66,12 @@ class Recorder:
         mujoco.mj_forward(model, self.data)
 
     def hand(self, torque):
+        """Set both hand motors to one torque."""
         self.data.actuator(RIGHT.thumb_motor).ctrl = torque
         self.data.actuator(RIGHT.finger_motor).ctrl = torque
 
     def run(self, seconds, elbow=None, record=True):
+        """Step for some seconds, moving the elbow smoothly to a new angle if given."""
         start = self.data.actuator("right_elbow_joint").ctrl[0]
         steps = round(seconds / self.model.opt.timestep)
         steps_per_frame = round(1 / FPS / self.model.opt.timestep)
@@ -85,12 +99,14 @@ class Recorder:
 
 
 def camera(lookat, distance, azimuth, elevation):
+    """Return a free camera looking at a point."""
     cam = mujoco.MjvCamera()
     cam.lookat, cam.distance, cam.azimuth, cam.elevation = lookat, distance, azimuth, elevation
     return cam
 
 
 def open_close():
+    """Record the hand opening and closing."""
     rec = Recorder(build_model(with_cube=False), camera([0.29, -0.13, 0.875], 0.34, 235, -25))
     rec.hand(OPEN)
     rec.run(1, record=False)
@@ -101,6 +117,7 @@ def open_close():
 
 
 def hold_and_drop():
+    """Record the hand holding a cube, lifting it, then dropping it on a stand."""
     rec = Recorder(build_model(with_cube=True), camera([0.31, -0.11, 0.86], 0.56, 235, -15))
     model, data = rec.model, rec.data
     palm, cube = data.body("hand_right_0_link"), data.body("cube")

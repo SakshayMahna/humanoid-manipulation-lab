@@ -1,5 +1,7 @@
 """Save the reachability map as an image.
 
+Run from the repository root:
+
     uv run python docs/_scripts/reachability_map.py
 """
 

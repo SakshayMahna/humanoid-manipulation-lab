@@ -1,5 +1,7 @@
 """Save a chart of how much of the start area the arm can reach, for each cube turn.
 
+Run from the repository root:
+
     uv run python docs/_scripts/reachability_turns.py
 """
 
@@ -14,6 +16,7 @@ sys.path.insert(0, str(ROOT / "pick_place"))
 matplotlib.use("Agg")  # draw without a window
 
 import matplotlib.pyplot as plt  # noqa: E402
+
 from env import CUBE_RANGE, CUBE_TURN, PickPlaceEnv  # noqa: E402
 from scene import CUBE_XY, TARGET_XY  # noqa: E402
 from scripted_policy import PLACE_SHIFT, ScriptedPolicy, waypoints  # noqa: E402
@@ -39,7 +42,7 @@ def main():
     axes.axvspan(-CUBE_TURN, CUBE_TURN, color="#dbe9f6", linewidth=0)
     axes.text(0, 50, f"chosen range\n±{CUBE_TURN}°", ha="center", va="center", color="#08306b")
     axes.plot(TURNS, shares, color="#2171b5", linewidth=2, marker="o", markersize=8)
-    for turn, share in zip(TURNS, shares):
+    for turn, share in zip(TURNS, shares, strict=True):
         if turn in (-45, 45) or share < 100 and abs(turn) == 25:
             axes.annotate(f"{share:.0f}%", (turn, share), xytext=(0, -18), textcoords="offset points", ha="center")
 
@@ -48,7 +51,7 @@ def main():
     axes.grid(axis="y", color="#e6e6e6")
     axes.spines[["top", "right"]].set_visible(False)
     plt.savefig(IMAGE, dpi=150, bbox_inches="tight")
-    print(IMAGE.relative_to(ROOT), dict(zip(TURNS.tolist(), shares.round().astype(int).tolist())))
+    print(IMAGE.relative_to(ROOT), dict(zip(TURNS.tolist(), shares.round().astype(int).tolist(), strict=True)))
 
 
 if __name__ == "__main__":
