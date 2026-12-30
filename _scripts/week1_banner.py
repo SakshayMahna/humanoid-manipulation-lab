@@ -19,7 +19,7 @@ from scripted_policy import ScriptedPolicy  # noqa: E402
 
 IMAGE = ROOT / "docs/assets/images/week-1/banner.png"
 WIDTH, HEIGHT = 1280, 400
-CROP = 1000  # px: render twice as wide, then cut from here, so the robot is on the left and the title on the right
+CROP = 340  # px: render twice as wide, then cut from here, so the robot is on the right, clear of the title
 SEED = 3
 LIFTED = 280  # control steps: the cube is up, before the carry
 
